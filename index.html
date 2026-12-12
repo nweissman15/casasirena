@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa Sirena Sorrento</title>
-<meta name="claude:search" content="A scroll-driven 3D website for a private villa experience on the Sorrento Peninsula in Italy. As visitors scroll, the camera flies over a low-poly coast from the villa in Sant'Agata to a boat trip to Capri and along the Amalfi Coast, then a vineyard, a sunset dinner and a spa. Lower down are itineraries, packages, an availability calendar and a stay builder with live prices.">
+<meta name="claude:search" content="A scroll-driven 3D website for a private villa experience on the Sorrento Peninsula in Italy. As visitors scroll, the camera flies over a low-poly coast from the villa in Sant'Agata to a boat trip to Capri and along the Amalfi Coast, then a vineyard, a sunset dinner and a spa. Lower down are itineraries, packages, an availability calendar, a stay builder with live prices and a chat assistant that plans a stay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -52,11 +52,48 @@ header.solid .cta{background:var(--ink);color:#fff}
   <nav><a href="#villa">The villa</a><a href="#capri">Boat day</a><a href="#itineraries">Itineraries</a><a href="#packages">Packages</a><a href="#build">Build your stay</a></nav>
   <a class="cta" href="#build">Plan my stay</a>
 </header>
-<button id="wa" type="button" aria-controls="wa-box" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.2 1.7 2.7 3 4.6 3.8.5.2 1 .4 1.5.5.6.2 1.2.2 1.7.1.6-.1 1.1-.5 1.4-1 .2-.4.2-.9.1-1.3l-.4-.3Z"/></svg>WhatsApp us</button>
+<button id="wa" type="button" aria-controls="wa-box" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.2 1.7 2.7 3 4.6 3.8.5.2 1 .4 1.5.5.6.2 1.2.2 1.7.1.6-.1 1.1-.5 1.4-1 .2-.4.2-.9.1-1.3l-.4-.3Z"/></svg><span>WhatsApp us</span></button>
 <div id="wa-box" role="dialog" aria-label="WhatsApp">
   <p><b>Talk to a real person.</b> Before you book, and 24/7 from your host while you're here.</p>
   <p>Our WhatsApp number goes live with the site launch. Until then, send a request in the builder and we'll reply by email.</p>
   <button type="button" id="wa-close">Close</button>
+</div>
+<style>
+#cb{position:fixed;right:18px;bottom:18px;z-index:31;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;padding:12px 20px 12px 14px;box-shadow:0 12px 30px -10px #0008;min-height:48px}
+#cb i{width:26px;height:26px;border-radius:50%;background:var(--lemon);display:grid;place-items:center;font-style:normal;color:#14301f;font-family:Anton,Impact,sans-serif;font-size:15px}
+#chat{position:fixed;right:18px;bottom:80px;z-index:32;width:min(400px,calc(100% - 24px));height:min(620px,calc(100svh - 110px));background:#fff;border-radius:24px;box-shadow:0 30px 80px -20px #000a;display:none;flex-direction:column;overflow:hidden}
+#chat.on{display:flex}
+#chat .top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--sea);color:#fff}
+#chat .top i{width:38px;height:38px;border-radius:50%;background:var(--lemon);display:grid;place-items:center;font-style:normal;color:#14301f;font-family:Anton,Impact,sans-serif;font-size:20px;flex:none}
+#chat .top b{display:block;font-size:17px}
+#chat .top span{font-size:13px;opacity:.85}
+#chat .top button{margin-inline-start:auto;border:0;background:#ffffff26;color:#fff;border-radius:50%;width:40px;height:40px;font-size:20px}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-line}
+.m.bot{background:#fff;border-bottom-left-radius:6px;align-self:flex-start;box-shadow:0 2px 6px #0000000d}
+.m.me{background:var(--ink);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.m.typing{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:100%}
+.chips button{border:2px solid var(--sea);background:#fff;color:var(--sea);border-radius:999px;padding:7px 12px;font-weight:600;font-size:14px;min-height:38px}
+.chips button.go{background:var(--sea);color:#fff}
+.card{background:#fff;border-radius:16px;padding:12px 14px;align-self:stretch;border:2px solid var(--line)}
+.card b{display:block;font-size:17px}
+.card .pr{font-family:Anton,Impact,sans-serif;font-size:30px;line-height:1.1;color:var(--sea)}
+.card ol{margin:6px 0 0;padding-left:18px;font-size:14px}
+#chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+#chat input{flex:1;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:999px;padding:10px 14px}
+#chat form button{border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;padding:0 16px;min-height:44px}
+#chat .fine{font-size:12px;color:var(--mute);padding:0 14px 10px;background:#fff}
+#wa{left:18px;right:auto}
+#wa-box{left:18px;right:auto}
+@media(max-width:520px){#wa span{display:none}#wa{padding:12px}}
+</style>
+<button id="cb" type="button" aria-controls="chat" aria-expanded="false"><i>S</i>Plan with Sirena</button>
+<div id="chat" role="dialog" aria-label="Trip planning assistant">
+  <div class="top"><i>S</i><div><b>Sirena</b><span>Your stay planner · answers instantly</span></div><button type="button" id="cb-x" aria-label="Close chat">×</button></div>
+  <div id="log" aria-live="polite"></div>
+  <form id="cb-f"><input id="cb-i" placeholder="Ask about boats, prices, dates…" autocomplete="off" aria-label="Your message"><button type="submit">Send</button></form>
+  <div class="fine">Sirena answers from this site's information. Prices are estimates until confirmed.</div>
 </div>
 
 <main>
@@ -501,11 +538,137 @@ $('#wa-close').onclick=()=>{$('#wa-box').classList.remove('on');$('#wa').setAttr
  const note=$('#sea-note');
  try{
   const r=await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=40.54&longitude=14.23&daily=wave_height_max&timezone=Europe%2FRome&forecast_days=7');
-  if(!r.ok)throw 0;const j=await r.json();const t=j.daily.time,h=j.daily.wave_height_max;
+  if(!r.ok)throw 0;const j=await r.json();const t=j.daily.time,h=j.daily.wave_height_max;window.seaData={t,h};
   $('#sea-days').innerHTML=t.map((d,i)=>{const dt=new Date(d+'T12:00');const v=h[i];const ok=v!==null&&v<1.5;return `<div class="d ${ok?'ok':'no'}">${dt.toLocaleDateString('en-GB',{weekday:'short'})}<i>${v===null?'–':v.toFixed(1)+'m'}</i></div>`}).join('');
   note.textContent="Live maximum wave height off Capri this week. Green days suit a gozzo. On red days your skipper moves or swaps the trip, and we refund it if we can't.";
  }catch(e){note.textContent='The live sea forecast shows here on the published site. If the sea closes your boat day, we move it, swap it or refund it.'}
 })();
+
+
+/* ================= Sirena: on-page planning assistant ================= */
+{
+const log=$('#log'),box=$('#chat'),inp=$('#cb-i');
+const MON=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const plan={who:null,g:null,m:null,likes:[]};
+let flow=null;
+const scrollLog=()=>{log.scrollTop=log.scrollHeight};
+function say(text,chips,card){
+ return new Promise(res=>{
+  const t=document.createElement('div');t.className='m bot typing';t.textContent='Sirena is typing…';log.appendChild(t);scrollLog();
+  setTimeout(()=>{t.remove();
+   const m=document.createElement('div');m.className='m bot';m.textContent=text;log.appendChild(m);
+   if(card)log.appendChild(card);
+   if(chips&&chips.length){const c=document.createElement('div');c.className='chips';chips.forEach(ch=>{const b=document.createElement('button');b.type='button';b.textContent=ch.t;if(ch.go)b.className='go';b.onclick=()=>{c.remove();if(!ch.silent)me(ch.t);ch.f()};c.appendChild(b)});log.appendChild(c)}
+   scrollLog();res()},reduce?0:Math.min(900,350+text.length*4));
+ });
+}
+function me(text){const m=document.createElement('div');m.className='m me';m.textContent=text;log.appendChild(m);scrollLog()}
+const go=(sel,txt)=>({t:txt,go:true,silent:true,f:()=>{close();document.querySelector(sel).scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+const MAIN=()=>[{t:'Plan my week',f:startPlan},{t:'What does it cost?',f:()=>answer('price')},{t:'Is the sea good for a boat day?',f:()=>answer('sea')},{t:'Which weeks are open?',f:()=>answer('dates')},{t:'Getting here',f:()=>answer('travel')}];
+const MORE=()=>[{t:'Plan my week',f:startPlan},{t:'Something else',f:()=>say('Ask me anything about the villa, the boat day, food, wellness, dates or prices.')}];
+
+/* ---------- guided planner ---------- */
+function startPlan(){flow='plan';Object.assign(plan,{who:null,g:null,m:null,likes:[]});
+ say("Lovely. Who's coming?",[
+  {t:'Just the two of us',f:()=>setWho('couple',2)},{t:'Family with kids',f:()=>setWho('family',null)},{t:'Group of friends',f:()=>setWho('friends',null)},{t:'A company team',f:()=>setWho('team',null)}]);}
+function setWho(w,g){plan.who=w;if(g){plan.g=g;return askMonth()}
+ say('How many guests in total?',[4,6,8,10,12].map(n=>({t:n+' guests',f:()=>{plan.g=n;askMonth()}})))}
+function askMonth(){say('When are you thinking of coming?',['April','May','June','July','August','September','October','November'].map(m=>({t:m,f:()=>{plan.m=MON.indexOf(m.toLowerCase());askLikes()}})).concat([{t:'Not sure yet',f:()=>{plan.m=null;askLikes()}}]))}
+const LIKES=[['boat','Boat days'],['wine','Wine'],['food','Food and chefs'],['wellness','Spa and wellness'],['culture','Pompeii and towns'],['relax','Pool and doing nothing']];
+function askLikes(){
+ const wrap=document.createElement('div');wrap.className='chips';
+ LIKES.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.className=on?'go':'';plan.likes=on?[...plan.likes,k]:plan.likes.filter(x=>x!==k)};wrap.appendChild(b)});
+ const d=document.createElement('button');d.type='button';d.textContent='Done →';d.className='go';d.onclick=()=>{wrap.remove();me(plan.likes.length?plan.likes.map(k=>LIKES.find(l=>l[0]===k)[1]).join(', '):'Surprise me');recommend()};wrap.appendChild(d);
+ say('What do you most want from the week? Pick as many as you like.').then(()=>{log.appendChild(wrap);scrollLog()});
+}
+function recommend(){flow=null;
+ const L=plan.likes,m=plan.m;
+ let pk=plan.who==='team'?'corporate':plan.who==='family'?'family':L.includes('wellness')&&!L.includes('wine')?'wellness':'celebration';
+ if(plan.who==='couple'&&!L.includes('wellness'))pk='celebration';
+ const season=m===null?'peak':m>=5&&m<=8?'peak':m>=3&&m<=10?'shoulder':'low';
+ const nights=plan.who==='team'?4:7;
+ sel(pk);st.guests=plan.g;st.season=season;st.nights=nights;
+ if(L.includes('boat'))st.q.boat=Math.max(st.q.boat,L.length<=2?2:1);
+ if(L.includes('wine'))st.q.vineyard=Math.max(st.q.vineyard,1);
+ if(L.includes('food'))st.q.chef=Math.max(st.q.chef,1);
+ if(L.includes('wellness'))st.q.massage=Math.max(st.q.massage,plan.g);
+ if(L.includes('culture'))st.q.driver=Math.max(st.q.driver,1);
+ if(plan.who==='family')st.q.cooking=Math.max(st.q.cooking,1);
+ st.week=null;
+ if(m!==null){const i=weeks.findIndex((d,k)=>d.getMonth()===m&&status(d,k)!=='off');if(i>=0){st.week=i}}
+ renderCal();renderB();
+ const t=total(),p=PKG.find(x=>x.id===pk);
+ const it=ITIN.find(x=>x.pk===pk);
+ const c=document.createElement('div');c.className='card';
+ const lines=[];for(const k in ITEMS){if(st.q[k])lines.push(ITEMS[k].n+(ITEMS[k].u==='each'&&st.q[k]>1?' ×'+st.q[k]:''))}
+ c.innerHTML=`<b></b><div class="pr"></div><div class="sub"></div><ol></ol>`;
+ c.querySelector('b').textContent=`${p.n} · ${plan.g} guests · ${nights} nights`;
+ c.querySelector('.pr').textContent=eur(t);
+ c.querySelector('.sub').textContent=`${eur(t/plan.g)} per guest${st.week!==null?' · week of '+fmt(weeks[st.week]):''}`;
+ c.querySelector('ol').innerHTML=lines.map(l=>`<li>${l}</li>`).join('');
+ const why=plan.who==='team'?'The Team Retreat gives you a meeting setup, a group boat day and dinners, with company invoicing.':pk==='wellness'?'The Wellness Retreat suits you: daily yoga, massages and acupuncture with a licensed physician.':pk==='family'?'The Family package is built for this: a boat day with swims, a pizza and pasta class, and a driver for Pompeii or Positano.':'I\'d start from the Celebration package: boat day, vineyard, chef dinner and a photographer.';
+ const wk=m!==null&&st.week===null?' Every week in that month is booked in our sample calendar, so try another month.':'';
+ say(why+wk+" I've loaded this into the builder so you can change anything.",[go('#build','Open it in the builder'),...(it?[{t:'Show me the day-by-day',f:()=>say(`${it.n}:\n`+it.days.map((d,i)=>`Day ${i+1}: ${d}`).join('\n'),MORE())}]:[]),{t:'Start over',f:startPlan}],c);
+}
+
+/* ---------- answers ---------- */
+function openWeeks(m){return weeks.map((d,i)=>({d,i,s:status(d,i)})).filter(o=>o.d.getMonth()===m&&o.s!=='off')}
+function answer(k,txt){
+ const A={
+  price:()=>say(`A week starts from about ${eur(priceOf('villa',{season:'low'}))} for the villa alone in winter, or ${eur(priceOf('villa'))} in peak season. With experiences, packages for 8 guests in peak season run from ${eur(priceOf('family'))} (Family) to ${eur(priceOf('corporate'))} (Team Retreat). That's roughly ${eur(priceOf('celebration')/8)} per guest for a Celebration week. Local tourist tax is extra.`,[{t:'Plan my week',f:startPlan},go('#packages','See the packages')]),
+  sea:()=>{if(window.seaData){const {t,h}=window.seaData;const rows=t.map((d,i)=>`${new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})}: ${h[i]===null?'no data':h[i].toFixed(1)+' m'}${h[i]!==null&&h[i]<1.5?' ✓':' · may move'}`).join('\n');return say(`Here's the live wave forecast off Capri:\n${rows}\n\nWaves under 1.5 m suit a gozzo. If the sea closes your boat day, we move it, swap it or refund it.`,MORE())}
+   return say('The live sea forecast shows on the published site. Your skipper decides on the morning, and if the sea closes your boat day we move it to another day, swap it for a driver day, or refund it.',MORE())},
+  dates:()=>{const m=txt&&MON.findIndex(x=>txt.includes(x));if(m>=0){const o=openWeeks(m);return say(o.length?`Open weeks in ${MON[m][0].toUpperCase()+MON[m].slice(1)} 2027 (Saturday to Saturday): ${o.map(x=>fmt(x.d)+(x.s==='few'?' (few boat days left)':'')).join(', ')}.`:`${MON[m][0].toUpperCase()+MON[m].slice(1)} 2027 is fully booked in our calendar. Want me to check another month?`,[go('#build','Open the calendar'),{t:'Plan my week',f:startPlan}])}
+   const n=weeks.filter((d,i)=>status(d,i)!=='off').length;return say(`There are ${n} open weeks between April and November 2027. June to September fills first. Which month are you after?`,['May','June','July','September','October'].map(x=>({t:x,f:()=>answer('dates',x.toLowerCase())})))},
+  boat:()=>say('The boat day is a private wooden gozzo with your own skipper. You leave from Marina del Cantone below the villa, cross to Capri, swim through the arch of the Faraglioni and stop at the grottoes. After lunch on Capri you run east along the Amalfi Coast past Li Galli to Positano, then on to Amalfi. From €1,100 per boat, up to 8 guests.',[go('#capri','Fly the route'),{t:'Is the sea good this week?',f:()=>answer('sea')}]),
+  wellness:()=>say('In-villa massage is €150 per session, private group yoga €120 per session, and acupuncture €140 per session. Acupuncture in Italy may only be given by a medical doctor, so ours is given by a licensed physician-acupuncturist at the villa. The Wellness Retreat package bundles all three.',[go('#spa','See the spa'),{t:'Plan a wellness week',f:startPlan}]),
+  wine:()=>say('Your driver takes you up to a family vineyard for a cellar tour, a long tasting and lunch among the vines, from €95 per guest. Nobody has to drive home.',[go('#vino','See the vineyard'),...MORE()]),
+  food:()=>say('A private chef can cook at the villa from €120 per guest, or we hold tables at restaurants in Nerano and Sorrento. We can stock the fridge before you arrive for €250 plus groceries at cost. Tell us about allergies or diets in your request and the chef plans around them.',[go('#tavola','See the dinner terrace'),...MORE()]),
+  travel:()=>say("Fly into Naples. Your driver meets you at arrivals; the villa is about 75 minutes away. Return airport transfers are €360 per stay. From the villa it's about 20 minutes to Sorrento, 40 to Positano and 45 to Pompeii by car, or about 45 minutes to Capri by boat. Times vary with traffic and season.",MORE()),
+  villa:()=>say("The villa is in Sant'Agata sui Due Golfi, on the ridge above Sorrento between the Gulf of Naples and the Gulf of Salerno. Five bedrooms, a sea-view pool, a terrace for dinners and lemon trees. Your host lives five minutes away. From €550 a night in winter to €1,150 in peak season.",[go('#villa','See the villa'),...MORE()]),
+  kids:()=>say('Families are very welcome. The Family package includes a boat day with swims, a pizza and pasta class, and a driver for Pompeii or Positano. For anything specific, like cots or a babysitter, add a note to your request and we\'ll confirm.',[{t:'Plan a family week',f:startPlan}]),
+  team:()=>say('The Team Retreat is built for offsites: a meeting setup with AV, group transfers, a boat day, chef dinners and massage slots, with invoicing for your company. Four nights midweek in spring or autumn is the sweet spot.',[{t:'Plan a team retreat',f:startPlan},go('#itineraries','See the Team offsite week')]),
+  wedding:()=>say('We host small celebrations at the villa: anniversaries, milestone birthdays and intimate weddings. The Celebration package adds a photographer, a chef dinner and a boat day. For a ceremony, tell us the details in your request and we\'ll confirm what\'s possible.',[{t:'Plan a celebration',f:startPlan}]),
+  stay:()=>say('The minimum stay is seven nights from June to September and three nights the rest of the year. Weeks run Saturday to Saturday.',MORE()),
+  pay:()=>say('The builder shows what each guest pays, and when you book we can split the deposit and balance between your group. Deposit and cancellation terms are confirmed in your booking.',[go('#build','See the split'),...MORE()]),
+  contact:()=>say('You can send a request from the builder and we\'ll reply by email. Our WhatsApp line goes live with the site launch, and during your stay your host is on WhatsApp 24/7.',[go('#build','Send a request')]),
+  hello:()=>say('Ciao! I can plan your week, check open dates, tell you about the boat day, food, wellness and getting here, and price it all up.',MAIN())
+ };
+ (A[k]||A.hello)();
+}
+const INTENTS=[
+ ['sea',/\b(sea|wave|weather|rough|forecast|rain|wind|storm|calm)\b/],
+ ['dates',/\b(open|availab|free week|dates?|when can|book(ed)?|calendar)\b|january|february|march|april|may|june|july|august|september|october|november|december/],
+ ['boat',/\b(boat|capri|amalfi|positano|faraglioni|grotto|skipper|gozzo|sail|swim|cruise)\b/],
+ ['wellness',/(spa|massage|yoga|acupunct|wellness|relax|treatment|doctor|physician)/],
+ ['wine',/\b(wine|vineyard|tasting|cellar|vino)\b/],
+ ['food',/(food|chef|dinner|restaurant|eat|cook|diet|vegan|vegetarian|gluten|allerg|fridge|grocer|breakfast|lunch)/],
+ ['travel',/(airport|naples|fly|flight|transfer|get there|getting|drive|driver|how far|distance|pompeii|sorrento|train)/],
+ ['kids',/\b(kid|child|children|baby|family|toddler|teen|babysit|cot)\b/],
+ ['team',/(team|company|corporate|offsite|retreat|business|work|meeting|wifi)/],
+ ['wedding',/(wedding|honeymoon|anniversary|birthday|celebrat|propos|engag)/],
+ ['stay',/(minimum|how long|nights?|check.?in|check.?out|saturday)/],
+ ['pay',/(pay|deposit|split|refund|cancel|instal)/],
+ ['price',/(price|cost|how much|expensive|cheap|budget|€|\$|euro|dollar)/],
+ ['villa',/\b(villa|bedroom|pool|house|sleep|rooms?|beds?|where is|sant.?agata|view)\b/],
+ ['contact',/(whatsapp|phone|call|email|contact|human|person|talk)/],
+ ['plan',/(plan|itinerar|suggest|recommend|help me|organi[sz]e|week)/],
+ ['hello',/^(hi|hey|hello|ciao|buongiorno|yo)\b/]
+];
+function handle(raw){
+ const t=raw.toLowerCase();
+ const nums=t.match(/(\d+)\s*(people|guests|of us|adults|pax|persons)/);if(nums)plan.g=Math.min(12,Math.max(2,+nums[1]));
+ for(const [k,re] of INTENTS){if(re.test(t)){if(k==='plan')return startPlan();return answer(k,t)}}
+ say("I don't have an answer for that one yet. Send it with your request in the builder and the team will reply, or try one of these:",MAIN());
+}
+let started=false;
+function open(){box.classList.add('on');$('#cb').setAttribute('aria-expanded','true');if(!started){started=true;say("Ciao, I'm Sirena. I can plan your week on the coast, check open dates and price everything up. Where shall we start?",MAIN())}setTimeout(()=>inp.focus(),50)}
+function close(){box.classList.remove('on');$('#cb').setAttribute('aria-expanded','false')}
+$('#cb').onclick=()=>box.classList.contains('on')?close():open();
+$('#cb-x').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('on'))close()});
+$('#cb-f').addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;inp.value='';me(v);handle(v)});
+}
 
 /* header */
 const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',$('#why').getBoundingClientRect().top<80&&$('footer').getBoundingClientRect().top>80),{passive:true});
