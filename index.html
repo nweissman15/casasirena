@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Sirena Sorrento</title>
+<meta name="claude:search" content="A 3D website with photos and video for a private villa experience on the Sorrento Peninsula in Italy. Visitors swipe through colour-themed 3D scenes for the villa, a boat day to Capri, wine, dining and wellness, compare four stay packages, and build a stay with a live price estimate. It looks like a bold, poster-style product site with giant headline words behind floating 3D objects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1620);--ink:light-dark(#10202c,#eef3f7);--mute:light-dark(#4b5b67,#a9b7c2);--line:light-dark(#e3e8ec,#223241);--card:light-dark(#f4f6f8,#142231);--sea:#0b5fa8;--lemon:#f2c230;--wine:#5b1531;--tomato:#d8432a;--clay:#c9b29b;--sbg:#f2c230;--sink:#14301f;--sword:#fff3c4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);color:var(--sink);transition:background .4s,color .4s}
+header.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .logo{font-family:Anton,Impact,sans-serif;font-size:24px;text-decoration:none;text-transform:uppercase;letter-spacing:.02em}
+header nav{display:flex;gap:22px;margin-inline-start:auto}
+header nav a{text-decoration:none;font-weight:600;font-size:15px}
+header .cta{border:0;border-radius:999px;padding:11px 20px;font-weight:700;background:var(--sink);color:var(--sbg);text-decoration:none;font-size:15px}
+header.solid .cta{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){header nav{display:none}header .cta{margin-inline-start:auto}}
+</style>
+<header id="hdr">
+  <a class="logo" href="#top">Casa Sirena</a>
+  <nav><a href="#top">Experiences</a><a href="#packages">Packages</a><a href="#build">Build your stay</a><a href="#faq">FAQ</a></nav>
+  <a class="cta" href="#build">Plan my stay</a>
+</header>
+
+<style>
+#top{position:relative;height:100svh;min-height:600px;background:var(--sbg);color:var(--sink);overflow:hidden;transition:background .7s ease;touch-action:pan-y}
+#word{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0}
+#word span{font-family:Anton,Impact,sans-serif;text-transform:uppercase;color:var(--sword);line-height:.85;white-space:nowrap;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);transform:translateY(-4%)}
+#word span.out{opacity:0;transform:translateY(12%) scale(.96)}
+#gl{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block}
+#copy{position:absolute;z-index:2;left:max(5vw,16px);bottom:clamp(24px,6vh,64px);width:min(420px,calc(100% - 32px));transition:opacity .4s,transform .5s}
+#copy.out{opacity:0;transform:translateY(16px)}
+#copy small{display:block;font-weight:700;font-size:14px;opacity:.8;margin-bottom:8px}
+#copy h1{font-size:clamp(32px,4.4vw,52px);font-weight:700;letter-spacing:-.01em}
+#copy p{margin:12px 0 18px;font-size:17px;max-width:38ch}
+#copy .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#copy .from{font-weight:700}
+.pill{border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:11px 20px;font-weight:700;min-height:44px}
+.pill.solid{background:var(--sink);color:var(--sbg);border-color:var(--sink)}
+#ctl{position:absolute;z-index:2;right:max(5vw,16px);bottom:clamp(24px,6vh,64px);display:flex;align-items:center;gap:14px}
+#ctl button.arr{width:52px;height:52px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font-size:22px;display:grid;place-items:center}
+#dots{display:flex;gap:8px}
+#dots button{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;background:transparent;padding:0}
+#dots button[aria-current=true]{background:currentColor;width:30px;border-radius:999px}
+#hint{position:absolute;z-index:2;left:50%;top:84px;transform:translateX(-50%);font-size:14px;font-weight:600;opacity:.75;white-space:nowrap}
+#card{position:absolute;z-index:2;right:max(5vw,16px);top:18%;width:clamp(150px,15vw,230px);aspect-ratio:3/4;perspective:900px;transition:opacity .45s}
+#card.out{opacity:0}
+#card .in{width:100%;height:100%;border-radius:18px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 60px -20px #0008;transform:rotateY(-16deg) rotateX(6deg);transition:transform .3s ease-out;background:#fff}
+#card img,#card video{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:1000px){#card{display:none}}
+#load{position:absolute;inset:auto 0 50% 0;text-align:center;z-index:1;font-weight:600;opacity:.7}
+@media(max-width:700px){#copy{bottom:96px}#ctl{left:max(5vw,16px);right:auto;bottom:24px}#copy p{font-size:16px}#hint{display:none}}
+</style>
+<section id="top" aria-label="Experiences">
+  <div id="word"><span>Sorrento</span></div>
+  <div id="load">Loading the coast…</div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="card"><div class="in" id="card-in"></div></div>
+  <div id="hint">Swipe, drag or use the arrows</div>
+  <div id="copy">
+    <small id="c-label">Sant'Agata sui Due Golfi · Sorrento Peninsula</small>
+    <h1 id="c-title">One villa. Every day on the coast, arranged.</h1>
+    <p id="c-text">A private villa between the Gulf of Naples and the Gulf of Salerno, with your driver, your boat, your vineyard, your table and your spa already booked.</p>
+    <div class="row"><button class="pill solid" id="c-btn" type="button">See the experiences</button><span class="from" id="c-from"></span></div>
+  </div>
+  <div id="ctl">
+    <button class="arr" id="prev" type="button" aria-label="Previous experience">&#8592;</button>
+    <div id="dots" role="tablist" aria-label="Choose an experience"></div>
+    <button class="arr" id="next" type="button" aria-label="Next experience">&#8594;</button>
+  </div>
+</section>
+
+<style>
+#why{background:var(--bg)}
+#why h2{font-size:clamp(32px,4.6vw,52px);max-width:16ch}
+#why .lead{color:var(--mute);font-size:18px;max-width:60ch;margin:16px 0 40px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:22px;overflow:hidden}
+.why div{background:var(--bg);padding:28px 24px}
+.why b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1;color:var(--sea);margin-bottom:12px}
+.why h3{font-size:20px;margin-bottom:8px}
+.why p{margin:0;color:var(--mute)}
+@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="why" class="band">
+  <div class="wrap">
+    <h2>Most villa sites stop at the front door. We plan the whole week.</h2>
+    <p class="lead">Typical concierge pages list ideas and ask you to call for prices. Here every package is real, priced and run by one local team from the moment you land in Naples.</p>
+    <div class="why">
+      <div><b>€</b><h3>Prices up front</h3><p>See what a week costs before you send a single message. Build it yourself below.</p></div>
+      <div><b>1</b><h3>One villa, one team</h3><p>Your host, driver, skipper, sommelier and chef know each other and know your plan.</p></div>
+      <div><b>☀</b><h3>Weather-backed boat days</h3><p>If the sea closes your Capri day, we move it, swap it or refund it.</p></div>
+      <div><b>MD</b><h3>Physician-led wellness</h3><p>Acupuncture in Italy is a medical act, so ours is given by a licensed doctor.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+#gal{background:var(--bg);padding-inline:0}
+#gal .head{display:flex;justify-content:space-between;align-items:end;gap:16px;padding-inline:max(5vw,16px);max-width:1240px;margin:0 auto 28px;box-sizing:content-box}
+#gal h2{font-size:clamp(32px,4.6vw,52px)}
+#gal .nav{display:flex;gap:10px}
+#gal .nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px}
+.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:20px max(5vw,16px) 40px;perspective:1200px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.ph{flex:0 0 clamp(240px,28vw,360px);scroll-snap-align:start;margin:0}
+.ph div{aspect-ratio:4/5;border-radius:22px;overflow:hidden;transform:rotateY(-10deg);transition:transform .4s;box-shadow:0 24px 50px -24px #0007}
+.ph:hover div{transform:rotateY(0) translateY(-6px)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{margin-top:12px;font-weight:600}
+</style>
+<section id="gal" class="band">
+  <div class="head"><h2>The coast, day by day</h2><div class="nav"><button type="button" id="g-prev" aria-label="Previous photos">&#8592;</button><button type="button" id="g-next" aria-label="Next photos">&#8594;</button></div></div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<style>
+#film{position:relative;min-height:78vh;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center}
+#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#film::before{content:"";position:absolute;inset:0;background:linear-gradient(#0003,#0006);z-index:1}
+#film .t{position:relative;z-index:2;padding:24px}
+#film h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(56px,11vw,150px);line-height:.9}
+#film p{font-size:19px;margin:14px auto 22px;max-width:40ch}
+#film a{display:inline-block;background:#fff;color:#10202c;border-radius:999px;padding:13px 24px;font-weight:700;text-decoration:none}
+</style>
+<section id="film" aria-label="Capri from the air">
+  <video src="media/capri.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="t"><h2>Capri</h2><p>Your boat picks you up at Marina del Cantone, just below the villa. By lunch you're swimming beside the Faraglioni.</p><a href="#build">Add a boat day</a></div>
+</section>
+
+<style>
+#packages{background:var(--card)}
+#packages h2{font-size:clamp(32px,4.6vw,52px)}
+#packages .lead{color:var(--mute);font-size:18px;margin:14px 0 36px;max-width:60ch}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;perspective:1100px}
+.pk{position:relative;border-radius:26px;padding:26px 22px 22px;color:#fff;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease;display:flex;flex-direction:column;min-height:460px}
+.pk::after{content:attr(data-w);position:absolute;right:-6px;top:6px;font-family:Anton,Impact,sans-serif;font-size:86px;line-height:.9;opacity:.16;writing-mode:vertical-rl;pointer-events:none}
+.pk small{font-weight:700;opacity:.85}
+.pk h3{font-size:30px;margin:6px 0 10px;transform:translateZ(40px)}
+.pk ul{margin:0 0 16px;padding-left:18px;transform:translateZ(24px)}
+.pk li{margin:4px 0}
+.pk .price{margin-top:auto;transform:translateZ(50px)}
+.pk .price b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;display:block;line-height:1}
+.pk .price span{font-size:14px;opacity:.85}
+.pk button{margin-top:14px;width:100%;border:0;border-radius:999px;padding:12px;font-weight:700;background:#fff;color:#111;min-height:44px;transform:translateZ(30px)}
+@media(max-width:1000px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.menu{grid-template-columns:minmax(0,1fr)}.pk{min-height:0}}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<section id="packages" class="band">
+  <div class="wrap">
+    <h2>Pick a way to stay</h2>
+    <p class="lead">Each package is a 7-night stay for up to 8 guests in a 4–5 bedroom villa with a pool. Change anything in the builder.</p>
+    <div class="menu" id="menu"></div>
+    <p class="note">Sample prices for illustration, to be confirmed with partners. Local tourist tax is extra.</p>
+  </div>
+</section>
+
+<style>
+#week h2{font-size:clamp(32px,4.6vw,52px)}
+#week .lead{color:var(--mute);font-size:18px;margin:14px 0 32px}
+.days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.day{border-top:6px solid var(--c);padding-top:12px}
+.day b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;display:block}
+.day p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.days{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px}}
+@media(max-width:520px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="week" class="band">
+  <div class="wrap">
+    <h2>A Signature week, day by day</h2>
+    <p class="lead">What a Signature package looks like once it's booked.</p>
+    <div class="days" id="days"></div>
+  </div>
+</section>
+
+<style>
+#build{background:var(--sea);color:#fff}
+#build h2{font-size:clamp(32px,4.6vw,52px)}
+#build .lead{opacity:.85;font-size:18px;margin:14px 0 32px;max-width:60ch}
+.bld{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:#fff;color:#10202c;border-radius:24px;padding:24px}
+.panel h3{font-size:18px;margin:4px 0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.seg button{border:2px solid #d6dde3;background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;min-height:44px;color:#10202c}
+.seg button[aria-pressed=true]{background:#10202c;color:#fff;border-color:#10202c}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.step{display:flex;align-items:center;justify-content:space-between;border:2px solid #d6dde3;border-radius:16px;padding:8px 10px}
+.step label{font-weight:600;padding-inline-start:6px}
+.step div{display:flex;align-items:center;gap:6px}
+.step output{min-width:2ch;text-align:center;font-weight:700;font-size:18px}
+.q{width:44px;height:44px;border-radius:50%;border:0;background:#eef2f5;font-size:20px;font-weight:700;color:#10202c}
+.adds{display:grid;gap:8px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#f4f6f8}
+.add span{font-weight:600}
+.add em{display:block;font-style:normal;font-size:13px;color:#4b5b67}
+.add .ctr{display:flex;align-items:center;gap:6px}
+.sum{position:sticky;top:88px;background:var(--lemon);color:#14301f;border-radius:24px;padding:24px}
+.sum h3{font-size:18px}
+.sum .tot{font-family:Anton,Impact,sans-serif;font-size:clamp(44px,6vw,64px);line-height:1;margin:8px 0 4px}
+.sum .pp{font-weight:700}
+.sum ul{list-style:none;padding:0;margin:16px 0;border-top:2px solid #14301f22}
+.sum li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #14301f22;font-size:15px}
+.sum form{display:grid;gap:10px;margin-top:8px}
+.sum input,.sum textarea{font:inherit;font-size:16px;border:2px solid #14301f33;border-radius:12px;padding:11px 12px;background:#fffbe9;color:#14301f;width:100%}
+.sum .send{border:0;border-radius:999px;padding:13px;font-weight:700;background:#14301f;color:#fff;min-height:44px}
+.sum .msg{font-size:15px;font-weight:600}
+.sum .copy{border:2px solid #14301f;background:transparent;border-radius:999px;padding:9px 16px;font-weight:700;color:#14301f}
+@media(max-width:900px){.bld{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:480px){.nums{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="build" class="band">
+  <div class="wrap">
+    <h2>Build your stay</h2>
+    <p class="lead">Pick a package, set your group and season, then add or remove anything. The estimate updates as you go.</p>
+    <div class="bld">
+      <div class="panel">
+        <h3>Package</h3>
+        <div class="seg" id="b-pkg"></div>
+        <h3>Season</h3>
+        <div class="seg" id="b-season"></div>
+        <div class="nums">
+          <div class="step"><label for="b-guests">Guests</label><div><button class="q" type="button" data-k="guests" data-d="-1" aria-label="Fewer guests">−</button><output id="b-guests">8</output><button class="q" type="button" data-k="guests" data-d="1" aria-label="More guests">+</button></div></div>
+          <div class="step"><label for="b-nights">Nights</label><div><button class="q" type="button" data-k="nights" data-d="-1" aria-label="Fewer nights">−</button><output id="b-nights">7</output><button class="q" type="button" data-k="nights" data-d="1" aria-label="More nights">+</button></div></div>
+        </div>
+        <h3>Experiences</h3>
+        <div class="adds" id="b-adds"></div>
+      </div>
+      <aside class="sum" aria-live="polite">
+        <h3>Your estimate</h3>
+        <div class="tot" id="s-tot">€0</div>
+        <div class="pp" id="s-pp"></div>
+        <ul id="s-list"></ul>
+        <form id="s-form" novalidate>
+          <input id="f-name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+          <input id="f-email" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+          <input id="f-when" placeholder="When would you like to come?" aria-label="Preferred dates">
+          <textarea id="f-note" rows="2" placeholder="Anything we should know? Diets, ages, occasions" aria-label="Notes"></textarea>
+          <button class="send" type="submit">Request this stay</button>
+          <div class="msg" id="f-msg"></div>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+#where{background:var(--bg)}
+.wh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+#where h2{font-size:clamp(32px,4.6vw,52px)}
+#where p{color:var(--mute);font-size:18px}
+.dist{display:grid;gap:12px}
+.dist div{display:grid;grid-template-columns:9em minmax(0,1fr) 7em;align-items:center;gap:12px;font-weight:600}
+.dist i{display:block;height:14px;border-radius:999px;background:var(--sea)}
+.dist span:last-child{text-align:end;color:var(--mute);font-weight:500}
+@media(max-width:800px){.wh{grid-template-columns:minmax(0,1fr)}.dist div{grid-template-columns:7.5em minmax(0,1fr) 6em}}
+</style>
+<section id="where" class="band">
+  <div class="wrap wh">
+    <div>
+      <h2>Above two gulfs, away from the crowds</h2>
+      <p>Sant'Agata sui Due Golfi sits on the ridge above Sorrento, with the Gulf of Naples on one side and the Gulf of Salerno on the other. Quiet nights, big views, and your driver whenever you want the coast.</p>
+    </div>
+    <div class="dist" id="dist"></div>
+  </div>
+</section>
+
+<style>
+#faq{background:var(--card)}
+#faq h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:24px}
+details{border-bottom:2px solid var(--line);padding:16px 0}
+summary{font-weight:700;font-size:19px;cursor:pointer}
+details p{color:var(--mute);margin:10px 0 0;max-width:70ch}
+footer{background:#10202c;color:#e9eef2;padding:40px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}
+footer .big{font-size:44px;line-height:1}
+footer p{margin:6px 0 0;color:#a9b7c2;font-size:14px}
+</style>
+<section id="faq" class="band">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>What happens if the sea is too rough for the boat day?</summary><p>Your skipper decides on the morning. We move the day to another date in your stay, swap it for a driver day on the Amalfi Coast, or refund the boat portion.</p></details>
+    <details><summary>Who gives the acupuncture sessions?</summary><p>In Italy acupuncture may only be practised by medical doctors, so every session is given by a licensed physician-acupuncturist at the villa. Massage and yoga are given by experienced local therapists and teachers.</p></details>
+    <details><summary>Is there a minimum stay?</summary><p>Seven nights from June to September, three nights the rest of the year.</p></details>
+    <details><summary>Do you host company retreats?</summary><p>Yes. The Retreat package adds a meeting setup, transfers for the team, a group boat day and dinners, with invoicing for your company.</p></details>
+    <details><summary>Can we add things once we're there?</summary><p>Yes. Message your host and we'll book extra boat days, dinners, massages or a driver, subject to availability.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><div class="big">Casa Sirena</div><p>Sant'Agata sui Due Golfi · Sorrento Peninsula, Italy</p></div>
+    <p>Preview site. The name, prices, policies and wording are placeholders until confirmed.<br>Photos from Unsplash and videos from Pexels, used under their free licences.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const eur=n=>'€'+Math.round(n).toLocaleString('en-US');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- slide content ---------- */
+const slides=[
+ {media:'media/sorrento-aerial.jpg',word:'Sorrento',bg:'#f2c230',ink:'#14301f',wc:'#fff3c4',label:"Sant'Agata sui Due Golfi · Sorrento Peninsula",title:'One villa. Every day on the coast, arranged.',text:'A private villa between the Gulf of Naples and the Gulf of Salerno, with your driver, your boat, your vineyard, your table and your spa already booked.',btn:'See the experiences',act:'next',from:'',parts:'lemon'},
+ {media:'media/villa-terrace.jpg',word:'Villa',bg:'#e2774c',ink:'#2a0f05',wc:'#ffd2bd',label:'The villa',title:'Five bedrooms, a pool and two seas',text:'Whitewashed terraces, a sea-view pool, lemon trees and a kitchen built for a private chef. Your host lives nearby.',btn:'Build a stay',act:'build',from:'Villa from €550 a night',parts:'leaf'},
+ {media:'media/boat.mp4',word:'Mare',bg:'#0b5fa8',ink:'#f3f9ff',wc:'#2f7cc2',label:'The boat day',title:'Capri by private gozzo',text:'A traditional wooden boat and your own skipper for the day: the Faraglioni, the grottoes, swims in coves the ferries never reach.',btn:'Add a boat day',act:'boat',from:'From €1,100 per boat',parts:'drop'},
+ {media:'media/vineyard-terraces.jpg',word:'Vino',bg:'#5b1531',ink:'#ffeef3',wc:'#7a2346',label:'The vineyard',title:'Tasting on the terraces',text:'Your driver takes you to a family vineyard for a cellar tour, a long tasting and lunch among the vines. No one has to drive home.',btn:'Add a vineyard tour',act:'vineyard',from:'From €95 per guest',parts:'grape'},
+ {media:'media/pasta-clams.jpg',word:'Tavola',bg:'#d8432a',ink:'#fff5ee',wc:'#ea6a4f',label:'The table',title:'Dinner at the villa or by the sea',text:'A private chef cooks the coast at your table, or we hold the best tables in Nerano and Sorrento for you.',btn:'Add a chef dinner',act:'chef',from:'From €120 per guest',parts:'tomato'},
+ {media:'media/spa-sea.jpg',word:'Benessere',bg:'#cbb7a2',ink:'#2b2219',wc:'#ddcdbc',label:'The spa',title:'Massage, yoga and physician-led acupuncture',text:'Treatments on your terrace, morning yoga facing Capri, and acupuncture given by a licensed doctor.',btn:'Add a massage',act:'massage',from:'From €150 per session',parts:'petal'}
+];
+
+/* ---------- builder data ---------- */
+const ITEMS={
+ transfer:{n:'Airport transfers, both ways',p:360,u:'stay'},
+ boat:{n:'Private boat day to Capri',p:1100,u:'each'},
+ vineyard:{n:'Vineyard tour and tasting',p:95,u:'pp'},
+ chef:{n:'Private chef dinner',p:120,u:'pp'},
+ cooking:{n:'Pasta and pizza class',p:110,u:'pp'},
+ driver:{n:'Driver for a full day',p:450,u:'each'},
+ massage:{n:'In-villa massage, 60 min',p:150,u:'each'},
+ acu:{n:'Acupuncture with a licensed physician',p:140,u:'each'},
+ yoga:{n:'Private group yoga',p:120,u:'each'},
+ photo:{n:'Photographer, 2 hours',p:450,u:'each'},
+ meeting:{n:'Meeting room setup and AV',p:600,u:'each'}
+};
+const unitTxt=u=>u==='pp'?'per guest':u==='stay'?'per stay':'each';
+const PKG=[
+ {id:'villa',n:'Villa only',w:'Villa',c:'#10202c',best:'Couples and independent groups',season:'Any time',inc:{}},
+ {id:'family',n:'Family',w:'Famiglia',c:'#e2774c',best:'Multi-generation trips',season:'June to August',inc:{transfer:1,boat:1,cooking:1,driver:1}},
+ {id:'celebration',n:'Celebration',w:'Festa',c:'#5b1531',best:'Anniversaries, birthdays, small weddings',season:'May to September',inc:{transfer:1,boat:1,vineyard:1,chef:1,photo:1}},
+ {id:'wellness',n:'Wellness Retreat',w:'Benessere',c:'#7d8a63',best:'Rest and reset',season:'April, May, October, November',inc:{transfer:1,yoga:5,massage:8,acu:2,chef:1,driver:1}},
+ {id:'corporate',n:'Team Retreat',w:'Squadra',c:'#0b5fa8',best:'Leadership offsites and client trips',season:'Spring and autumn, midweek',inc:{transfer:1,boat:1,chef:1,meeting:1,driver:2,massage:4}}
+];
+const SEASON=[{id:'peak',n:'Peak · Jun–Sep',r:1150},{id:'shoulder',n:'Shoulder · Apr–May, Oct–Nov',r:850},{id:'low',n:'Winter · Dec–Mar',r:550}];
+const st={pkg:'celebration',season:'peak',guests:8,nights:7,q:{}};
+const sel=id=>{const p=PKG.find(x=>x.id===id);st.pkg=id;st.q={};for(const k in ITEMS)st.q[k]=p.inc[k]||0};
+sel('celebration');
+const lineCost=k=>{const it=ITEMS[k],q=st.q[k];if(!q)return 0;return it.u==='pp'?it.p*st.guests*q:it.p*q};
+const total=()=>{const r=SEASON.find(s=>s.id===st.season).r;let t=r*st.nights;for(const k in ITEMS)t+=lineCost(k);return t};
+const pkgPrice=p=>{const save={...st};sel(p.id);st.season='peak';st.guests=8;st.nights=7;const t=total();Object.assign(st,save);return t};
+
+/* packages menu */
+$('#menu').innerHTML=PKG.filter(p=>p.id!=='villa').map(p=>{
+ const items=Object.keys(p.inc).map(k=>`<li>${ITEMS[k].n}${p.inc[k]>1&&ITEMS[k].u!=='pp'?' ×'+p.inc[k]:''}</li>`).join('');
+ return `<article class="pk" data-w="${p.w}" style="background:${p.c}"><small>${p.best}</small><h3>${p.n}</h3><p style="margin:0 0 10px;opacity:.9">Ideal: ${p.season}</p><ul>${items}</ul><div class="price"><span>7 nights, 8 guests, peak season, from</span><b>${eur(pkgPrice(p))}</b></div><button type="button" data-pk="${p.id}">Build this stay</button></article>`}).join('');
+sel('celebration');
+document.querySelectorAll('.pk').forEach(c=>{
+ c.addEventListener('pointermove',e=>{if(reduce)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(0)`});
+ c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;sel(b.dataset.pk);renderB();$('#build').scrollIntoView()});
+
+/* week */
+const DAYS=[['Day 1','Driver at Naples airport, welcome aperitivo, dinner by the sea','#f2c230'],['Day 2','Pool day at the villa','#e2774c'],['Day 3','Private boat to Capri, swims and lunch','#0b5fa8'],['Day 4','Vineyard tour and tasting','#5b1531'],['Day 5','Driver to Positano and Amalfi','#0b5fa8'],['Day 6','Massage on the terrace, free afternoon','#cbb7a2'],['Day 7','Private chef farewell dinner','#d8432a'],['Day 8','Driver to the airport','#10202c']];
+$('#days').innerHTML=DAYS.map(d=>`<div class="day" style="--c:${d[2]}"><b>${d[0]}</b><p>${d[1]}</p></div>`).join('');
+
+/* distances (approximate drive or boat times) */
+const DIST=[['Sorrento',20,'about 20 min'],['Positano',40,'about 40 min'],['Naples airport',75,'about 75 min'],['Capri by boat',45,'about 45 min'],['Pompeii',45,'about 45 min']];
+$('#dist').innerHTML=DIST.map(d=>`<div><span>${d[0]}</span><i style="width:${d[1]/75*100}%"></i><span>${d[2]}</span></div>`).join('')+'<p style="font-size:13px;margin:6px 0 0">Approximate times, varying with traffic and season.</p>';
+
+/* builder */
+function renderB(){
+ $('#b-pkg').innerHTML=PKG.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${p.id===st.pkg}">${p.n}</button>`).join('');
+ $('#b-season').innerHTML=SEASON.map(s=>`<button type="button" data-s="${s.id}" aria-pressed="${s.id===st.season}">${s.n}</button>`).join('');
+ $('#b-guests').textContent=st.guests;$('#b-nights').textContent=st.nights;
+ $('#b-adds').innerHTML=Object.keys(ITEMS).map(k=>{const it=ITEMS[k];return `<div class="add"><span>${it.n}<em>${eur(it.p)} ${unitTxt(it.u)}</em></span><div class="ctr"><button class="q" type="button" data-a="${k}" data-d="-1" aria-label="Remove ${it.n}">−</button><output id="q-${k}">${st.q[k]}</output><button class="q" type="button" data-a="${k}" data-d="1" aria-label="Add ${it.n}">+</button></div></div>`}).join('');
+ renderS();
+}
+function renderS(){
+ const s=SEASON.find(x=>x.id===st.season),t=total();
+ $('#s-tot').textContent=eur(t);
+ $('#s-pp').textContent=`${eur(t/st.guests)} per guest · ${eur(t/st.guests/st.nights)} per guest per night`;
+ const rows=[[`Villa, ${st.nights} nights at ${eur(s.r)}`,s.r*st.nights]];
+ for(const k in ITEMS){const c=lineCost(k);if(c)rows.push([ITEMS[k].n+(ITEMS[k].u!=='pp'&&st.q[k]>1?' ×'+st.q[k]:''),c])}
+ $('#s-list').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b>${eur(r[1])}</b></li>`).join('')+'<li><span>Local tourist tax</span><span>extra</span></li>';
+ for(const k in ITEMS){const o=document.getElementById('q-'+k);if(o)o.textContent=st.q[k]}
+ $('#b-guests').textContent=st.guests;$('#b-nights').textContent=st.nights;
+}
+$('#build').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p){sel(b.dataset.p);renderB();return}
+ if(b.dataset.s){st.season=b.dataset.s;renderB();return}
+ if(b.dataset.k){const k=b.dataset.k,d=+b.dataset.d;st[k]=k==='guests'?Math.min(12,Math.max(2,st[k]+d)):Math.min(21,Math.max(3,st[k]+d));renderS();return}
+ if(b.dataset.a){const k=b.dataset.a,max=ITEMS[k].u==='pp'||ITEMS[k].u==='stay'?3:20;st.q[k]=Math.min(max,Math.max(0,st.q[k]+ +b.dataset.d));renderS()}
+});
+renderB();
+const summaryText=()=>{const s=SEASON.find(x=>x.id===st.season);let t=`Casa Sirena estimate: ${PKG.find(p=>p.id===st.pkg).n}, ${s.n}, ${st.guests} guests, ${st.nights} nights\n`;t+=[...document.querySelectorAll('#s-list li')].map(li=>li.innerText.replace(/\s*\n\s*/,': ')).join('\n');return t+`\nTotal: ${eur(total())}`};
+$('#s-form').addEventListener('submit',e=>{
+ e.preventDefault();const n=$('#f-name').value.trim(),m=$('#f-email').value.trim();
+ const msg=$('#f-msg');
+ if(!n||!/.+@.+\..+/.test(m)){msg.textContent='Please add your name and a valid email.';return}
+ msg.innerHTML='';const p=document.createElement('p');p.style.margin='0 0 8px';p.textContent=`Thanks, ${n}. This preview isn't connected to an inbox yet, so nothing was sent. Copy your estimate to keep it.`;
+ const c=document.createElement('button');c.type='button';c.className='copy';c.textContent='Copy my estimate';
+ c.addEventListener('click',()=>{navigator.clipboard.writeText(summaryText()).then(()=>c.textContent='Copied',()=>c.textContent='Copy not available here')});
+ msg.append(p,c);
+});
+
+
+/* gallery */
+const GAL=[['sorrento-cliffs.jpg','Sorrento from the water'],['villa-balcony.jpg','Breakfast on the terrace'],['boat-rocks.jpg','A private gozzo off Capri'],['dining-terrace.jpg','Dinner outside in the old town'],['clams-wine.jpg','Clams, white wine, sea air'],['wine-glasses.jpg','Tasting at the vineyard'],['spa-facial.jpg','Treatments outdoors'],['boat-cliff.jpg','Coves the ferries never reach'],['sorrento-beach.jpg','A swim below the cliffs']];
+$('#strip').innerHTML=GAL.map(g=>`<figure class="ph"><div><img src="media/${g[0]}" alt="${g[1]}" loading="lazy"></div><figcaption>${g[1]}</figcaption></figure>`).join('');
+const gs=d=>{const st=$('#strip');st.scrollBy({left:d*st.clientWidth*.8,behavior:reduce?'auto':'smooth'})};
+$('#g-prev').onclick=()=>gs(-1);$('#g-next').onclick=()=>gs(1);
+$('#strip').addEventListener('keydown',e=>{if(e.key==='ArrowRight')gs(1);if(e.key==='ArrowLeft')gs(-1)});
+if(reduce)document.querySelectorAll('video').forEach(v=>v.removeAttribute('autoplay'));
+
+/* header */
+const hdr=$('#hdr');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>innerHeight*.8);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- hero UI ---------- */
+let cur=0;
+const root=document.documentElement;
+$('#dots').innerHTML=slides.map((s,i)=>`<button type="button" role="tab" aria-label="${s.word}" data-i="${i}"></button>`).join('');
+function fitWord(){const sp=$('#word span'),w=slides[cur].word;sp.style.fontSize=Math.min(innerHeight*.42,innerWidth*1.55/w.length)+'px'}
+function applyUI(i,first){
+ const s=slides[i];
+ root.style.setProperty('--sbg',s.bg);root.style.setProperty('--sink',s.ink);root.style.setProperty('--sword',s.wc);
+ document.querySelectorAll('#dots button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+ const sp=$('#word span'),cp=$('#copy');
+ const set=()=>{sp.textContent=s.word;fitWord();$('#c-label').textContent=s.label;$('#c-title').textContent=s.title;$('#c-text').textContent=s.text;$('#c-btn').textContent=s.btn;$('#c-from').textContent=s.from;sp.classList.remove('out');cp.classList.remove('out');setMedia(s.media)};
+ if(first){set();return}
+ sp.classList.add('out');cp.classList.add('out');$('#card').classList.add('out');setTimeout(set,320);
+}
+function setMedia(src){const c=$('#card-in'),card=$('#card');const v=/\.mp4$/.test(src);c.innerHTML=v?`<video src="${src}" autoplay muted loop playsinline></video>`:`<img src="${src}" alt="">`;card.classList.remove('out')}
+function go(i){i=(i+slides.length)%slides.length;if(i===cur)return;const old=cur;cur=i;applyUI(i);scene&&scene.show(i,old)}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+addEventListener('keydown',e=>{if(scrollY>innerHeight*.6||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const top=$('#top');let sx=null;
+top.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;sx=e.clientX});
+top.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1))});
+$('#c-btn').onclick=()=>{
+ const a=slides[cur].act;
+ if(a==='next'){go(cur+1);return}
+ if(a!=='build'){if(a==='massage'){st.q.massage+=2}else if(ITEMS[a].u==='pp'){st.q[a]=Math.max(1,st.q[a])}else{st.q[a]+=1}renderS();const b=$('#c-btn');b.textContent='Added to your stay';setTimeout(()=>{if(slides[cur].act===a)b.textContent=slides[cur].btn},1600);return}
+ $('#build').scrollIntoView();
+};
+applyUI(0,true);addEventListener('resize',fitWord);
+
+/* ---------- 3D scene ---------- */
+let scene=null;
+if(window.THREE){try{scene=build3D()}catch(err){console.error(err)}}
+$('#load').remove();
+
+function build3D(){
+ const T=THREE,cv=$('#gl');
+ const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ R.outputEncoding=T.sRGBEncoding;
+ const S=new T.Scene();
+ const cam=new T.PerspectiveCamera(34,1,.1,100);
+ S.add(new T.HemisphereLight(0xffffff,0x8a7a66,.9));
+ const sun=new T.DirectionalLight(0xffffff,1.05);sun.position.set(5,8,6);S.add(sun);
+ const rim=new T.DirectionalLight(0xfff2d6,.45);rim.position.set(-6,2,-4);S.add(rim);
+ const M=(c,r=.55,m=0,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
+ const jitter=(g,a)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){p.setXYZ(i,p.getX(i)+(Math.random()-.5)*a,p.getY(i)+(Math.random()-.5)*a,p.getZ(i)+(Math.random()-.5)*a)}g.computeVertexNormals();return g};
+
+ /* shared shapes */
+ const leafShape=new T.Shape();leafShape.moveTo(0,0);leafShape.quadraticCurveTo(.55,.7,0,1.7);leafShape.quadraticCurveTo(-.55,.7,0,0);
+ const leafGeo=new T.ExtrudeGeometry(leafShape,{depth:.03,bevelEnabled:false});
+ const leafMat=M('#2f7d3a',.6,0,{side:T.DoubleSide});
+ const leaf=(s=1,c)=>{const m=new T.Mesh(leafGeo,c?M(c,.6,0,{side:T.DoubleSide}):leafMat);m.scale.setScalar(s);return m};
+ const lemonGeo=jitter(new T.SphereGeometry(1,36,26),.025);lemonGeo.scale(1,1.3,1);
+ const lemonMat=M('#f6cb1d',.5);
+ function lemon(s=1,withLeaf=true){
+  const g=new T.Group();g.add(new T.Mesh(lemonGeo,lemonMat));
+  const tip=new T.Mesh(new T.SphereGeometry(.2,12,8),lemonMat);tip.scale.set(1,1.5,1);tip.position.y=1.32;g.add(tip);
+  const t2=tip.clone();t2.position.y=-1.32;g.add(t2);
+  if(withLeaf){const l=leaf(.75);l.position.set(.05,1.35,0);l.rotation.set(.3,.2,-1);g.add(l);const l2=leaf(.6);l2.position.set(0,1.35,0);l2.rotation.set(-.2,0,.9);g.add(l2)}
+  g.rotation.z=1.05;g.scale.setScalar(s);return g;
+ }
+ const half=()=>{const g=new T.Group();const sh=new T.Mesh(new T.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),M('#f6cb1d',.5,0,{side:T.DoubleSide}));g.add(sh);
+  const f=new T.Mesh(new T.CircleGeometry(.94,40),M('#fbe98a',.35));f.rotation.x=-Math.PI/2;f.position.y=.01;g.add(f);
+  for(let i=0;i<10;i++){const b=new T.Mesh(new T.BoxGeometry(.035,.02,.85),M('#fff8d8',.4));b.position.y=.02;b.rotation.y=i/10*Math.PI;g.add(b)}
+  return g};
+
+ /* hero builders */
+ function heroLemon(){const g=new T.Group();const a=lemon(1.25);a.position.set(0,.4,0);g.add(a);
+  const b=lemon(.8,false);b.position.set(-1.9,-.6,.6);b.rotation.set(.4,.2,.3);g.add(b);
+  const h=half();h.position.set(1.9,-.75,.9);h.rotation.set(1.15,0,-.35);h.scale.setScalar(.85);g.add(h);
+  const l=leaf(1.1);l.position.set(-.6,-1.2,1.2);l.rotation.set(-1,.2,-.6);g.add(l);return g}
+ function heroVilla(){const g=new T.Group();
+  const cliff=new T.Mesh(jitter(new T.DodecahedronGeometry(2.2,1),.25),M('#9c6b45',.9,0,{flatShading:true}));cliff.scale.set(1.15,.5,.95);cliff.position.y=-.05;g.add(cliff);
+  const ter=new T.Mesh(new T.BoxGeometry(3.6,.16,2.5),M('#efe5d3',.8));ter.position.y=.95;g.add(ter);
+  const white=M('#fbf8f1',.7),dark=M('#2c3b46',.5);
+  const h1=new T.Mesh(new T.BoxGeometry(1.9,1,1.2),white);h1.position.set(-.6,1.53,-.45);g.add(h1);
+  const h2=new T.Mesh(new T.BoxGeometry(1.1,.72,1),white);h2.position.set(-.95,2.39,-.5);g.add(h2);
+  const cap=new T.Mesh(new T.BoxGeometry(1.95,.06,1.25),M('#e9dfcd',.8));cap.position.set(-.6,2.04,-.45);g.add(cap);
+  for(let i=0;i<3;i++){const a=new T.Mesh(new T.BoxGeometry(.32,.55,.03),dark);a.position.set(-1.2+i*.55,1.43,.16);g.add(a);const ar=new T.Mesh(new T.CylinderGeometry(.16,.16,.03,16,1,false,0,Math.PI),dark);ar.rotation.set(Math.PI/2,0,Math.PI/2);ar.position.set(-1.2+i*.55,1.7,.16);g.add(ar)}
+  const w=new T.Mesh(new T.BoxGeometry(.4,.3,.03),dark);w.position.set(-.95,2.42,.01);g.add(w);
+  const pool=new T.Mesh(new T.BoxGeometry(1.25,.07,.85),M('#38b6ea',.15,.1,{emissive:'#0b6fa0',emissiveIntensity:.25}));pool.position.set(.95,1.05,.45);g.add(pool);
+  const edge=new T.Mesh(new T.BoxGeometry(1.4,.05,1),M('#f4ede0',.8));edge.position.set(.95,1.02,.45);g.add(edge);
+  const cyp=M('#1f4d2b',.8,0,{flatShading:true});
+  [[1.45,-.75],[1.7,-.45],[-1.75,.6]].forEach(([x,z],i)=>{const c=new T.Mesh(new T.ConeGeometry(.17,1.2+i*.15,8),cyp);c.position.set(x,1.6+i*.07,z);g.add(c)});
+  const tree=new T.Mesh(jitter(new T.IcosahedronGeometry(.32,1),.06),M('#3c7d3a',.8,0,{flatShading:true}));tree.position.set(.4,1.35,-.75);g.add(tree);
+  for(let i=0;i<5;i++){const d=new T.Mesh(new T.SphereGeometry(.05,8,6),lemonMat);d.position.set(.4+(Math.random()-.5)*.5,1.35+(Math.random()-.5)*.4,-.75+.28);g.add(d)}
+  const umb=new T.Mesh(new T.ConeGeometry(.45,.2,16),M('#f2c230',.6));umb.position.set(1.55,1.55,1.05);g.add(umb);
+  const pole=new T.Mesh(new T.CylinderGeometry(.02,.02,.55),dark);pole.position.set(1.55,1.27,1.05);g.add(pole);
+  g.scale.setScalar(1.15);g.position.y=-.9;g.rotation.y=-.45;return g}
+ let water=null;
+ function heroBoat(){const g=new T.Group();
+  const s=new T.Shape();s.moveTo(-2,0);s.bezierCurveTo(-1.55,.72,1.2,.78,2.15,0);s.bezierCurveTo(1.2,-.78,-1.55,-.72,-2,0);
+  const hg=new T.ExtrudeGeometry(s,{depth:.75,bevelEnabled:true,bevelThickness:.12,bevelSize:.1,bevelSegments:3,curveSegments:24});hg.rotateX(-Math.PI/2);
+  const p=hg.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),f=.5+.5*Math.min(1,Math.max(0,(y+.12)/.9));p.setZ(i,p.getZ(i)*f)}hg.computeVertexNormals();
+  const hull=new T.Mesh(hg,M('#fbfbf7',.45));g.add(hull);
+  const sg=new T.ExtrudeGeometry(s,{depth:.09,bevelEnabled:false,curveSegments:24});sg.rotateX(-Math.PI/2);
+  const stripe=new T.Mesh(sg,M('#1d5fbf',.5));stripe.scale.set(1.035,1,1.07);stripe.position.y=.66;g.add(stripe);
+  const deck=new T.Mesh(sg,M('#b07a45',.6));deck.scale.set(.9,.6,.86);deck.position.y=.8;g.add(deck);
+  const cab=new T.Mesh(new T.BoxGeometry(.6,.35,.55),M('#fbfbf7',.5));cab.position.set(.75,1.0,0);g.add(cab);
+  const can=new T.Mesh(new T.BoxGeometry(1.5,.04,1.1),M('#f2efe6',.7));can.position.set(-.55,1.62,0);g.add(can);
+  [[-1.2,.45],[-1.2,-.45],[.1,.45],[.1,-.45]].forEach(([x,z])=>{const po=new T.Mesh(new T.CylinderGeometry(.025,.025,.8),M('#c9c9c9',.3,.6));po.position.set(x,1.22,z);g.add(po)});
+  const cush=new T.Mesh(new T.BoxGeometry(1.1,.1,.6),M('#1d5fbf',.7));cush.position.set(-.6,.9,0);g.add(cush);
+  const boat=g;const outer=new T.Group();outer.add(boat);boat.position.y=-.35;boat.rotation.y=-.5;
+  const wg=new T.PlaneGeometry(16,12,64,48);wg.rotateX(-Math.PI/2);
+  water=new T.Mesh(wg,M('#5fb3ee',.25,.1,{transparent:true,opacity:.55}));water.position.y=-.2;outer.add(water);
+  water.userData.base=Float32Array.from(wg.attributes.position.array);
+  outer.userData.boat=boat;return outer}
+ function heroWine(){const g=new T.Group();
+  const prof=[[0,0],[.55,0],[.6,.06],[.62,1.6],[.58,1.9],[.33,2.3],[.2,2.55],[.2,3.2],[.24,3.25],[.24,3.42],[0,3.42]].map(a=>new T.Vector2(a[0],a[1]));
+  const bot=new T.Mesh(new T.LatheGeometry(prof,48),M('#173b24',.15,.35));g.add(bot);
+  const lab=new T.Mesh(new T.CylinderGeometry(.626,.626,.75,48,1,true),M('#f1e7cf',.8,0,{side:T.DoubleSide}));lab.position.y=.95;bot.add(lab);
+  const foil=new T.Mesh(new T.CylinderGeometry(.215,.215,.8,32),M('#7a0f24',.35,.4));foil.position.y=3.02;bot.add(foil);
+  bot.position.set(-.85,-1.55,0);bot.rotation.z=.06;
+  const gp=[[0,0],[.6,0],[.6,.04],[.07,.1],[.05,1],[.12,1.1],[.5,1.4],[.62,1.9],[.56,2.45],[.54,2.45]].map(a=>new T.Vector2(a[0],a[1]));
+  const glass=new T.Mesh(new T.LatheGeometry(gp,48),M('#ffffff',.05,0,{transparent:true,opacity:.28,side:T.DoubleSide,depthWrite:false}));
+  const wine=new T.Mesh(new T.LatheGeometry([[0,1.16],[.46,1.42],[.58,1.8],[0,1.8]].map(a=>new T.Vector2(a[0],a[1])),48),M('#8c1031',.2));
+  const gg=new T.Group();gg.add(wine,glass);gg.position.set(1.05,-1.55,.4);g.add(gg);
+  const cl=new T.Group();const gm=M('#4a1d5e',.35);
+  for(let i=0;i<22;i++){const r=i<6?0:i<12?1:i<17?2:3;const a=i*2.4;const m=new T.Mesh(new T.SphereGeometry(.16,16,12),gm);m.position.set(Math.cos(a)*(.38-r*.08),-r*.25,Math.sin(a)*(.38-r*.08));cl.add(m)}
+  const lf=leaf(.9,'#4f8a35');lf.position.set(0,.2,0);lf.rotation.set(1.2,0,.5);cl.add(lf);
+  cl.position.set(.2,-1.2,1.3);cl.rotation.z=.3;g.add(cl);g.position.y=.3;return g}
+ function heroPasta(){const g=new T.Group();
+  const plate=new T.Mesh(new T.CylinderGeometry(2.1,1.7,.16,64),M('#f9f7f1',.3));g.add(plate);
+  const rim=new T.Mesh(new T.TorusGeometry(2.05,.07,10,64),M('#1d5fbf',.4));rim.rotation.x=Math.PI/2;rim.position.y=.08;g.add(rim);
+  const pm=M('#f0cf6a',.5);
+  for(let k=0;k<14;k++){const pts=[];const ph=k/14*Math.PI*2;for(let i=0;i<40;i++){const t=i/39,r=.15+t*1.05,a=ph+t*Math.PI*3.2;pts.push(new T.Vector3(Math.cos(a)*r,.12+Math.sin(t*Math.PI)*.55+Math.sin(a*3)*.04,Math.sin(a)*r))}
+   g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),80,.045,6,false),pm))}
+  const tm=M('#e2321d',.3);
+  [[.7,.75,.5],[-.6,.8,.2],[.1,.95,-.6],[-.2,.85,.75]].forEach(p=>{const t=new T.Mesh(new T.SphereGeometry(.2,20,14),tm);t.position.set(...p);g.add(t)});
+  [[.3,1.05,.1,.4],[-.4,1,-.3,-.6]].forEach(p=>{const l=leaf(.45,'#3e8f3a');l.position.set(p[0],p[1],p[2]);l.rotation.set(-1.3,0,p[3]);g.add(l)});
+  g.rotation.x=.45;g.position.y=-.2;return g}
+ function heroStones(){const g=new T.Group();const cols=['#56504a','#857b71','#b3a593','#e3d8c9'];let y=-1.5;
+  cols.forEach((c,i)=>{const s=1.25-i*.22;const m=new T.Mesh(jitter(new T.SphereGeometry(1,32,20),.05),M(c,.85));m.scale.set(s*1.25,s*.45,s);y+=s*.45*(i?1:0)+(i?s*.42:0);m.position.y=y;m.rotation.y=i;g.add(m);y+=s*.02});
+  const lf=leaf(.8,'#6c8a52');lf.position.set(.35,y+.35,0);lf.rotation.set(.2,.3,-.6);g.add(lf);
+  const fl=new T.Group();for(let i=0;i<6;i++){const p=new T.Mesh(new T.SphereGeometry(.22,16,10),M('#f6f1ea',.6));p.scale.set(1,.25,.55);p.position.set(Math.cos(i)*0.22,0,Math.sin(i)*.22);p.rotation.y=-i;fl.add(p)}
+  const ctr=new T.Mesh(new T.SphereGeometry(.09,12,8),M('#f2c230',.5));fl.add(ctr);fl.position.set(-.15,y+.2,.1);g.add(fl);
+  g.position.y=.2;return g}
+
+ /* floating parts */
+ const PG={
+  lemon:()=>lemon(.28,false),
+  leaf:()=>leaf(.55),
+  drop:()=>new T.Mesh(new T.SphereGeometry(.12,16,12),M('#d7efff',.1,0,{transparent:true,opacity:.75})),
+  grape:()=>new T.Mesh(new T.SphereGeometry(.16,16,12),M('#4a1d5e',.35)),
+  tomato:()=>new T.Mesh(new T.SphereGeometry(.17,16,12),M('#f6e9d8',.4)),
+  petal:()=>{const m=new T.Mesh(new T.SphereGeometry(.22,14,8),M('#f6efe6',.6));m.scale.set(1,.2,.55);return m}
+ };
+ const makers=[heroLemon,heroVilla,heroBoat,heroWine,heroPasta,heroStones];
+ const roots=slides.map((s,i)=>{
+  const r=new T.Group(),hero=makers[i]();hero.userData.s=hero.scale.x;r.add(hero);r.userData={hero,t:i===0?1:0,target:i===0?1:0,parts:[]};
+  for(let k=0;k<22;k++){const m=PG[s.parts]();const a=k/22*Math.PI*2;
+   m.position.set(Math.cos(a)*(4+Math.random()*3),(Math.random()-.5)*7,-1.5-Math.random()*4+(k%3===0?3:0));
+   m.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);
+   m.userData={sp:(Math.random()-.5)*.6,fl:Math.random()*6,y:m.position.y,s:m.scale.x};r.add(m);r.userData.parts.push(m)}
+  r.visible=i===0;S.add(r);return r});
+
+ let mx=0,my=0,tx=0,ty=0,running=true;
+ addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;if(!reduce)$('#card-in').style.transform=`rotateY(${-16+tx*24}deg) rotateX(${6-ty*16}deg)`},{passive:true});
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;const narrow=w<700;cam.position.set(0,narrow?1.6:1.1,narrow?17:12.5);cam.lookAt(0,narrow?-.6:.3,0);cam.updateProjectionMatrix();
+  roots.forEach(r=>{r.position.set(w>1000?.5:0,narrow?1.2:0,0)})}
+ const ro=new ResizeObserver(size);ro.observe(cv);size();
+ const io=new IntersectionObserver(es=>{running=es[0].isIntersecting;if(running)loop()});io.observe(cv);
+ const ease=t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+ let last=performance.now(),raf=0;
+ function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+  mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+  roots.forEach((r,i)=>{const u=r.userData;u.t+=(u.target-u.t)*Math.min(1,dt*5);
+   if(u.t<.002&&u.target===0){r.visible=false;return}r.visible=true;
+   const e=ease(Math.min(1,Math.max(0,u.t)));
+   u.hero.scale.setScalar(Math.max(.001,e*u.hero.userData.s));
+   const spin=reduce?0:t*.25;
+   u.hero.rotation.y=(i===2||i===1?0:spin)+mx*.6+(1-u.t)*2.2;
+   u.hero.rotation.x=my*.25;
+   if(i!==2)u.hero.position.y=reduce?0:Math.sin(t*1.2)*.12;
+   if(i===2){const b=u.hero.userData.boat;b.position.y=-.35+Math.sin(t*1.6)*.08;b.rotation.z=Math.sin(t*1.2)*.04;b.rotation.x=Math.sin(t*.9)*.03;b.rotation.y=-.5+mx*.4;
+    if(!reduce&&water){const p=water.geometry.attributes.position,bs=water.userData.base;for(let k=0;k<p.count;k++){const x=bs[k*3],z=bs[k*3+2];p.setY(k,Math.sin(x*.7+t*1.4)*.09+Math.cos(z*.9+t*1.1)*.07)}p.needsUpdate=true;water.geometry.computeVertexNormals()}}
+   u.parts.forEach(m=>{const d=m.userData;if(!reduce){m.rotation.x+=d.sp*dt;m.rotation.y+=d.sp*dt*.7;m.position.y=d.y+Math.sin(t*.8+d.fl)*.35}
+    m.scale.setScalar(Math.max(.001,e*d.s))});
+   r.position.z=0;r.rotation.y=mx*.12;r.rotation.x=my*.06;
+  });
+  R.render(S,cam);
+  if(running)raf=requestAnimationFrame(frame);
+ }
+ function loop(){cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame)}
+ loop();
+ return{show(i,old){roots[old].userData.target=0;roots[i].userData.target=1;roots[i].userData.t=Math.min(roots[i].userData.t,.0);roots[i].visible=true}};
+}
+}
+</script>
+</body>
+</html>
