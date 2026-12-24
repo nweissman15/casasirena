@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nweissman15.github.io/casasirena/sitemap.xml
