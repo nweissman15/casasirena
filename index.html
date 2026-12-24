@@ -978,6 +978,7 @@ function world(){
   const o=anchors.find(a=>a.k==='orbit');const uOrb=o?Math.min(1,Math.max(0,(y-o.a)/Math.max(1,o.b-o.a))):0;
   const ka=camFor(A.k,uOrb,time),kb=camFor(B.k,uOrb,time);
   tA.copy(ka.p).lerp(kb.p,f);tB.copy(ka.t).lerp(kb.t,f);
+  if(A.k==='amalfi'&&B.k==='pompeii')tA.y+=Math.sin(Math.PI*f)*32;else if(A.k==='pompeii')tA.y+=Math.sin(Math.PI*f)*10;
   if(first){curP.copy(tA);curT.copy(tB);first=false}
   curP.lerp(tA,.08);curT.lerp(tB,.1);
   mx+=(tx-mx)*.05;my+=(ty-my)*.05;
