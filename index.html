@@ -45,6 +45,15 @@ header.solid .cta{background:var(--ink);color:#fff}
 #wa-box p{margin:0 0 10px}
 #wa-box button{border:0;background:var(--soft);border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px}
 </style>
+<style>
+#photo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b5fa8;display:none}
+.no3d #photo{display:block}.no3d #gl,.no3d #labels{display:none}
+#photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+#photo img.on{opacity:1}
+#photo::after{content:"";position:absolute;inset:0;background:#0a1c2e4d}
+#diag{position:fixed;left:12px;top:76px;z-index:99;background:#10202c;color:#fff;border-radius:14px;padding:14px 16px;font-size:14px;white-space:pre-line;max-width:min(420px,calc(100% - 24px))}
+</style>
+<div id="photo" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="labels"></div>
 <header id="hdr">
@@ -407,7 +416,8 @@ footer p{margin:14px auto 0;max-width:60ch;color:#dfe7f2;font-size:14px}
 </footer>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -674,12 +684,38 @@ $('#cb-f').addEventListener('submit',e=>{e.preventDefault();const v=inp.value.tr
 const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',$('#why').getBoundingClientRect().top<80&&$('footer').getBoundingClientRect().top>80),{passive:true});
 
 /* ================= 3D world ================= */
-if(window.THREE){try{world()}catch(err){console.error(err)}}
+const health={state:'starting',why:'',ms:0,ratio:0};
+/* photo backdrop: used whenever this browser can't run the 3D */
+const SHOTS={hero:'sorrento-aerial.jpg',villa:'villa-terrace.jpg',capri:'boat-rocks.jpg',amalfi:'boat-cliff.jpg',vino:'vineyard-terraces.jpg',tavola:'dining-terrace.jpg',spa:'spa-sea.jpg',orbit:'sorrento-cliffs.jpg',night:'sorrento-cliffs.jpg'};
+let photosOn=false;
+function photos(why){
+ health.state='photos';health.why=why;document.documentElement.classList.add('no3d');
+ if(photosOn)return;photosOn=true;
+ const box=$('#photo'),els=[...document.querySelectorAll('[data-cam]')];
+ const pick=()=>{if(health.state!=='photos')return;let k='hero';for(const e of els)if(e.getBoundingClientRect().top<innerHeight*.6)k=e.dataset.cam;
+  const f=SHOTS[k];let im=box.querySelector(`[data-f="${f}"]`);if(!im){im=new Image();im.dataset.f=f;im.alt='';im.src='media/'+f;box.appendChild(im);im.offsetWidth}
+  box.querySelectorAll('img').forEach(x=>x.classList.toggle('on',x===im))};
+ addEventListener('scroll',pick,{passive:true});pick();
+}
+if(!window.THREE)photos('The 3D library did not load');
+else try{world()}catch(err){console.error(err);photos('3D could not start: '+err.message)}
+/* add ?check to the address to see what this browser is doing */
+if(/[?&]check\b/.test(location.search)){const d=document.createElement('div');d.id='diag';document.body.appendChild(d);
+ setInterval(()=>{d.textContent=`3D status: ${health.state}${health.why?'\nReason: '+health.why:''}\nDraw time: ${health.ms.toFixed(0)} ms, quality ${health.ratio.toFixed(2)}\nScrolled: ${Math.round(scrollY)} of ${document.documentElement.scrollHeight-innerHeight}\nWindow: ${innerWidth} x ${innerHeight}\n${navigator.userAgent}`},400)}
 
 function world(){
  const T=THREE,cv=$('#gl');
- const R=new T.WebGLRenderer({canvas:cv,antialias:true});
- R.setPixelRatio(Math.min(devicePixelRatio,1.6));R.outputEncoding=T.sRGBEncoding;
+ let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true})}catch(e){R=new T.WebGLRenderer({canvas:cv,antialias:false,precision:'mediump'})}
+ let ratio=Math.min(devicePixelRatio||1,1.6);R.setPixelRatio(ratio);health.ratio=ratio;
+ let lost=false;
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;photos('The browser paused its graphics')});
+ cv.addEventListener('webglcontextrestored',()=>{lost=false;fails=0;health.state='running';health.why='';document.documentElement.classList.remove('no3d')});
+ let fails=0,prev=0,acc=0,cnt=0,slowest=0;
+ /* lower the quality when frames are slow; hand over to photos if it still can't keep up */
+ function pace(now){const dt=now-prev;prev=now;if(dt<=0||dt>1500||document.hidden)return;acc+=dt;cnt++;
+  if(acc<1500||cnt<4)return;const avg=acc/cnt;acc=cnt=0;health.ms=avg;
+  if(avg>40&&ratio>.5){ratio=Math.max(.5,ratio*.7);R.setPixelRatio(ratio);health.ratio=ratio;slowest=0}
+  else if(avg>140){if(++slowest>=2){lost=true;photos('3D was too slow on this device')}}else slowest=0}R.outputEncoding=T.sRGBEncoding;
  const S=new T.Scene();
  const sky=new T.Color('#bfe3f5');S.background=sky.clone();S.fog=new T.Fog(sky.clone(),140,460);
  const cam=new T.PerspectiveCamera(45,1,.1,900);
@@ -810,11 +846,17 @@ function world(){
  const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
  const curP=V(),curT=V(),tA=V(),tB=V();let first=true;
  const cSky=new T.Color(),cA=new T.Color(),cB=new T.Color();
- function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<700?60:45;cam.updateProjectionMatrix();measure()}
+ function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/Math.max(1,innerHeight);cam.fov=innerWidth<700?60:45;cam.updateProjectionMatrix();measure()}
  addEventListener('resize',size);size();setTimeout(measure,800);addEventListener('load',measure);
  let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
  const proj=V();
  function frame(now){
+  if(lost){requestAnimationFrame(frame);return}
+  try{draw(now);fails=0;pace(now);if(health.state==='starting')health.state='running'}
+  catch(e){if(++fails===1)console.error(e);if(fails>20){lost=true;photos('3D stopped: '+e.message)}}
+  requestAnimationFrame(frame);
+ }
+ function draw(now){
   const time=now/1000,y=scrollY;
   let i=0;while(i<anchors.length-1&&y>anchors[i+1].a)i++;
   const A=anchors[i],B=anchors[Math.min(i+1,anchors.length-1)];
@@ -842,7 +884,7 @@ function world(){
   PLACES.forEach(pl=>{proj.copy(pl.p).project(cam);const on=vis&&proj.z<1&&Math.abs(proj.x)<1.05&&Math.abs(proj.y)<1.05&&cam.position.distanceTo(pl.p)<260;
    pl.el.style.opacity=on?1:0;pl.el.style.pointerEvents=on?'auto':'none';
    if(on)pl.el.style.transform=`translate(${(proj.x*.5+.5)*innerWidth}px,${(-proj.y*.5+.5)*innerHeight}px) translate(-50%,-140%)`});
-  R.render(S,cam);requestAnimationFrame(frame);
+  R.render(S,cam);
  }
  requestAnimationFrame(frame);
 }
